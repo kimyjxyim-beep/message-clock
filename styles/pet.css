@@ -1,0 +1,1752 @@
+/* ==========================================================================
+   金主小窝 · Jinzhu Habitat Stylesheet
+   Strictly engineered for iPad mini 1 (iOS 9.3.5 / Safari 9 WebKit) + modern browsers.
+   NO CSS Grid, NO flex gap, NO clamp/inset/dvh; full -webkit- prefixes included.
+   ========================================================================== */
+
+* {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", -apple-system, sans-serif;
+    background-color: #2b211a;
+    color: #3a2a1d;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-text-size-adjust: 100%;
+}
+
+input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Main Full-Viewport App Container */
+.habitat-app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-transition: -webkit-transform 1.2s ease;
+    transition: transform 1.2s ease;
+}
+
+/* ==========================================================================
+   Top HUD Bar
+   ========================================================================== */
+.top-hud {
+    position: relative;
+    z-index: 30;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #fdf6ea;
+    border-bottom: 3px solid #d7bfa1;
+    box-shadow: 0 3px 10px rgba(58, 42, 29, 0.12);
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.theme-night .top-hud {
+    background: #25293a;
+    color: #efe7d8;
+    border-bottom-color: #3c425c;
+}
+
+.hud-brand {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.avatar-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff4dc;
+    border: 2px solid #c69c6d;
+    overflow: hidden;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-right: 9px;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.avatar-img {
+    width: 40px;
+    height: 40px;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: pixelated;
+}
+
+.brand-meta {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.brand-line {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.pet-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+}
+
+.bond-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #f2dfc4;
+    color: #6b4928;
+}
+
+.theme-night .bond-badge {
+    background: #39405a;
+    color: #f4d7a1;
+}
+
+.currency-line {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+.fish-pill {
+    background: #ffe8c2;
+    color: #7a4b19;
+    padding: 1px 7px;
+    border-radius: 9px;
+    font-weight: 600;
+    margin-right: 6px;
+    border: 1px solid #e6c38c;
+}
+
+.theme-night .fish-pill {
+    background: #353042;
+    color: #ffd591;
+    border-color: #5c4e3c;
+}
+
+.ai-mode-tag {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: #e6efe6;
+    color: #36623b;
+    font-weight: 600;
+}
+
+.ai-mode-tag.is-ai {
+    background: #dfeeff;
+    color: #21578a;
+}
+
+/* 5 Status Meters */
+.hud-stats {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.stat-chip {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    width: 86px;
+    margin: 0 5px;
+    padding: 4px 7px;
+    border-radius: 10px;
+    background: rgba(235, 217, 192, 0.42);
+    border: 1px solid rgba(198, 168, 132, 0.45);
+}
+
+.theme-night .stat-chip {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.stat-chip.stat-low {
+    border-color: #d9534f;
+    background: rgba(217, 83, 79, 0.14);
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    white-space: nowrap;
+}
+
+.stat-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(110, 86, 62, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2px;
+}
+
+.theme-night .stat-track {
+    background: rgba(0, 0, 0, 0.36);
+}
+
+.stat-fill {
+    height: 100%;
+    width: 80%;
+    border-radius: 4px;
+    -webkit-transition: width 0.4s ease;
+    transition: width 0.4s ease;
+}
+
+.fill-food { background: #e68a3e; }
+.fill-water { background: #4ea3d8; }
+.fill-clean { background: #63b995; }
+.fill-mood { background: #f0b43c; }
+.fill-energy { background: #8cbf56; }
+
+.stat-val {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+    opacity: 0.8;
+}
+
+/* HUD Tool Buttons */
+.hud-tools {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.tool-btn {
+    height: 38px;
+    padding: 0 10px;
+    margin-left: 6px;
+    border-radius: 10px;
+    border: 2px solid #d4b996;
+    background: #fffaf0;
+    color: #4a3522;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    box-shadow: 0 2px 0 #d4b996;
+}
+
+.tool-btn span {
+    margin-left: 4px;
+}
+
+.tool-btn:active {
+    -webkit-transform: translateY(2px);
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.tool-btn.active-pomo {
+    background: #ffe3d3;
+    border-color: #d96b43;
+    color: #963513;
+}
+
+.theme-night .tool-btn {
+    background: #32384f;
+    border-color: #4b5373;
+    color: #f0e8da;
+    box-shadow: 0 2px 0 #1b1f2e;
+}
+
+/* ==========================================================================
+   Cozy Pixel Room Stage (Wall + Window + Floor + Props)
+   ========================================================================== */
+.room-stage {
+    position: relative;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    width: 100%;
+    overflow: hidden;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+/* Upper Wall (46% height) */
+.room-wall {
+    position: relative;
+    width: 100%;
+    height: 46%;
+    background: #f5ead6;
+    background-image: -webkit-linear-gradient(top, #faf1e0 0%, #eedcc0 100%);
+    background-image: linear-gradient(to bottom, #faf1e0 0%, #eedcc0 100%);
+    border-bottom: 12px solid #c69c6d;
+    -webkit-transition: background 1s ease;
+    transition: background 1s ease;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.theme-sunrise .room-wall {
+    background: #f8e2cc;
+    background-image: -webkit-linear-gradient(top, #fdebd8 0%, #f1cdb0 100%);
+    background-image: linear-gradient(to bottom, #fdebd8 0%, #f1cdb0 100%);
+}
+
+.theme-sunset .room-wall {
+    background: #edd0b8;
+    background-image: -webkit-linear-gradient(top, #f5dac3 0%, #dfb295 100%);
+    background-image: linear-gradient(to bottom, #f5dac3 0%, #dfb295 100%);
+}
+
+.theme-night .room-wall {
+    background: #2f354b;
+    background-image: -webkit-linear-gradient(top, #363d56 0%, #262b3d 100%);
+    background-image: linear-gradient(to bottom, #363d56 0%, #262b3d 100%);
+    border-bottom-color: #4a3b31;
+}
+
+.wainscot-trim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    background: rgba(198, 156, 109, 0.22);
+    border-top: 3px solid rgba(173, 130, 84, 0.45);
+}
+
+.theme-night .wainscot-trim {
+    background: rgba(18, 20, 30, 0.28);
+    border-top-color: rgba(255, 222, 173, 0.14);
+}
+
+/* Wall Clock Plaque (Left Wall) */
+.wall-plaque {
+    position: absolute;
+    left: 6%;
+    top: 16%;
+    min-width: 124px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #fff9ee;
+    border: 4px solid #9c6f44;
+    box-shadow: 0 4px 0 rgba(92, 61, 33, 0.24);
+    text-align: center;
+    z-index: 4;
+}
+
+.theme-night .wall-plaque {
+    background: #232738;
+    border-color: #6b533e;
+    color: #f3e7d3;
+}
+
+.wall-clock-time {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.wall-clock-date {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.75;
+    margin-top: 2px;
+}
+
+.wall-pomo-strip {
+    margin-top: 6px;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: #ffe4d6;
+    color: #9e3814;
+    font-size: 11px;
+    font-weight: 800;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.pomo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e05328;
+    margin-right: 5px;
+}
+
+/* Framed Motto Art (Right Wall) */
+.wall-frame {
+    position: absolute;
+    right: 7%;
+    top: 18%;
+    width: 118px;
+    padding: 7px;
+    background: #a57548;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 rgba(92, 61, 33, 0.22);
+    cursor: pointer;
+    z-index: 4;
+}
+
+.wall-frame-inner {
+    background: #fffaf0;
+    border: 2px solid #dfcaa8;
+    padding: 8px 6px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.theme-night .wall-frame-inner {
+    background: #2c3146;
+    border-color: #464e6d;
+    color: #ebd9be;
+}
+
+.frame-quote {
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #6d4c2f;
+}
+
+.theme-night .frame-quote {
+    color: #e9d4b3;
+}
+
+/* Center Weather Window */
+.room-window {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    width: 260px;
+    height: 74%;
+    margin-left: -130px;
+    border: 7px solid #9c6f44;
+    border-radius: 12px 12px 4px 4px;
+    background: #96d3f7;
+    box-shadow: 0 5px 0 rgba(88, 58, 30, 0.22);
+    cursor: pointer;
+    z-index: 4;
+}
+
+.window-sky {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #96d3f7;
+    background-image: -webkit-linear-gradient(top, #7ec6f5 0%, #c8ebff 100%);
+    background-image: linear-gradient(to bottom, #7ec6f5 0%, #c8ebff 100%);
+}
+
+.theme-sunrise .window-sky {
+    background: #f9b68e;
+    background-image: -webkit-linear-gradient(top, #8cb8e8 0%, #fcd29f 65%, #ffb78a 100%);
+    background-image: linear-gradient(to bottom, #8cb8e8 0%, #fcd29f 65%, #ffb78a 100%);
+}
+
+.theme-sunset .window-sky {
+    background: #eb8c75;
+    background-image: -webkit-linear-gradient(top, #5d6499 0%, #e6886e 65%, #f7be7c 100%);
+    background-image: linear-gradient(to bottom, #5d6499 0%, #e6886e 65%, #f7be7c 100%);
+}
+
+.theme-night .window-sky {
+    background: #182038;
+    background-image: -webkit-linear-gradient(top, #11172b 0%, #263357 100%);
+    background-image: linear-gradient(to bottom, #11172b 0%, #263357 100%);
+}
+
+.is-raining .window-sky {
+    background: #778ca3;
+    background-image: -webkit-linear-gradient(top, #5d7085 0%, #99acc0 100%);
+    background-image: linear-gradient(to bottom, #5d7085 0%, #99acc0 100%);
+}
+
+.celestial-body {
+    position: absolute;
+    right: 28px;
+    top: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffe066;
+    box-shadow: 0 0 16px rgba(255, 224, 102, 0.85);
+}
+
+.theme-night .celestial-body {
+    background: #fff4c7;
+    box-shadow: 0 0 12px rgba(255, 244, 199, 0.65);
+}
+
+.star-group {
+    display: none;
+}
+
+.theme-night .star-group {
+    display: block;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff8d6;
+    border-radius: 50%;
+}
+.star.s1 { left: 26px; top: 20px; }
+.star.s2 { left: 68px; top: 34px; width: 4px; height: 4px; }
+.star.s3 { left: 118px; top: 16px; }
+.star.s4 { left: 156px; top: 42px; }
+.star.s5 { left: 45px; top: 58px; }
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+}
+
+.theme-night .cloud {
+    background: rgba(180, 196, 230, 0.18);
+}
+
+.cloud.c1 {
+    width: 58px;
+    height: 18px;
+    left: 24px;
+    top: 32px;
+    -webkit-animation: cloudDrift 18s linear infinite alternate;
+    animation: cloudDrift 18s linear infinite alternate;
+}
+
+.cloud.c2 {
+    width: 44px;
+    height: 14px;
+    left: 138px;
+    top: 52px;
+    -webkit-animation: cloudDrift 22s linear infinite alternate-reverse;
+    animation: cloudDrift 22s linear infinite alternate-reverse;
+}
+
+@-webkit-keyframes cloudDrift {
+    0% { -webkit-transform: translateX(-10px); }
+    100% { -webkit-transform: translateX(18px); }
+}
+@keyframes cloudDrift {
+    0% { transform: translateX(-10px); }
+    100% { transform: translateX(18px); }
+}
+
+.distant-hills {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -14px;
+    height: 36px;
+    border-radius: 50% 50% 0 0;
+    background: #7ab87a;
+}
+
+.theme-night .distant-hills {
+    background: #1f2d38;
+}
+
+/* Raindrops inside window */
+.rain-layer {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.is-raining .rain-layer {
+    display: block;
+}
+
+.raindrop {
+    position: absolute;
+    top: -16px;
+    width: 2px;
+    height: 16px;
+    background: rgba(220, 240, 255, 0.75);
+    -webkit-animation: rainFall 0.9s linear infinite;
+    animation: rainFall 0.9s linear infinite;
+}
+.raindrop.r1 { left: 18%; -webkit-animation-delay: 0s; animation-delay: 0s; }
+.raindrop.r2 { left: 32%; -webkit-animation-delay: 0.3s; animation-delay: 0.3s; }
+.raindrop.r3 { left: 48%; -webkit-animation-delay: 0.15s; animation-delay: 0.15s; }
+.raindrop.r4 { left: 63%; -webkit-animation-delay: 0.55s; animation-delay: 0.55s; }
+.raindrop.r5 { left: 77%; -webkit-animation-delay: 0.25s; animation-delay: 0.25s; }
+.raindrop.r6 { left: 89%; -webkit-animation-delay: 0.7s; animation-delay: 0.7s; }
+
+@-webkit-keyframes rainFall {
+    0% { -webkit-transform: translateY(-10px); opacity: 0.9; }
+    100% { -webkit-transform: translateY(180px); opacity: 0.2; }
+}
+@keyframes rainFall {
+    0% { transform: translateY(-10px); opacity: 0.9; }
+    100% { transform: translateY(180px); opacity: 0.2; }
+}
+
+.window-mullion-v {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    margin-left: -3px;
+    background: #9c6f44;
+    pointer-events: none;
+}
+
+.window-mullion-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 52%;
+    height: 6px;
+    background: #9c6f44;
+    pointer-events: none;
+}
+
+.window-sill {
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    bottom: -13px;
+    height: 11px;
+    background: #875c34;
+    border-radius: 4px;
+}
+
+.window-weather-tag {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background: rgba(255, 250, 240, 0.9);
+    color: #4a3522;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1px solid rgba(156, 111, 68, 0.45);
+}
+
+.theme-night .window-weather-tag {
+    background: rgba(30, 35, 52, 0.88);
+    color: #f3e6d0;
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   Lower Wooden Floor, Rug, Sun Patch, Props & Jinzhu
+   ========================================================================== */
+.room-floor {
+    position: relative;
+    width: 100%;
+    height: 54%;
+    background: #d6a976;
+    background-image: -webkit-linear-gradient(top, #c99863 0%, #dfb585 38%, #cfa06c 100%);
+    background-image: linear-gradient(to bottom, #c99863 0%, #dfb585 38%, #cfa06c 100%);
+    overflow: hidden;
+}
+
+.theme-night .room-floor {
+    background: #46372b;
+    background-image: -webkit-linear-gradient(top, #3b2e24 0%, #4d3d30 50%, #3a2d23 100%);
+    background-image: linear-gradient(to bottom, #3b2e24 0%, #4d3d30 50%, #3a2d23 100%);
+}
+
+/* Sunbeam patch on sunny daytime floor */
+.sun-patch {
+    position: absolute;
+    left: 48%;
+    top: 28%;
+    width: 260px;
+    height: 110px;
+    margin-left: -130px;
+    border-radius: 50%;
+    background: rgba(255, 241, 184, 0.42);
+    box-shadow: 0 0 28px 14px rgba(255, 241, 184, 0.34);
+    pointer-events: none;
+    -webkit-transform: skewX(-16deg);
+    transform: skewX(-16deg);
+    -webkit-transition: opacity 1s ease;
+    transition: opacity 1s ease;
+}
+
+.theme-night .sun-patch,
+.is-raining .sun-patch {
+    opacity: 0;
+}
+
+/* Cozy Woven Oval Rug */
+.floor-rug {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 440px;
+    height: 132px;
+    margin-left: -220px;
+    border-radius: 50%;
+    background: #f2e1c9;
+    border: 8px solid #d48b6a;
+    box-shadow: inset 0 0 0 5px #e6c6a5, 0 5px 12px rgba(74, 48, 25, 0.18);
+    pointer-events: none;
+}
+
+.theme-night .floor-rug {
+    background: #61544b;
+    border-color: #6b4539;
+    box-shadow: inset 0 0 0 5px #52453c, 0 5px 12px rgba(0, 0, 0, 0.32);
+}
+
+/* Interactive Room Furniture Props */
+.room-prop {
+    position: absolute;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: center;
+    align-items: center;
+    cursor: pointer;
+    -webkit-transition: -webkit-transform 0.16s ease;
+    transition: transform 0.16s ease;
+}
+
+.room-prop:active {
+    -webkit-transform: scale(0.95);
+    transform: scale(0.95);
+}
+
+.prop-img {
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.prop-tag {
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: 9px;
+    background: rgba(255, 250, 240, 0.88);
+    color: #543b24;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(156, 111, 68, 0.4);
+    white-space: nowrap;
+}
+
+.theme-night .prop-tag {
+    background: rgba(29, 33, 48, 0.86);
+    color: #eadcc5;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.prop-tag.warn-tag {
+    background: #ffe0db;
+    color: #a62b1f;
+    border-color: #d9534f;
+}
+
+/* Individual Prop Positions */
+.prop-basket {
+    left: 4%;
+    top: 3%;
+    z-index: 6;
+}
+
+.prop-basket .prop-img {
+    width: 174px;
+    height: auto;
+    margin-bottom: -8px;
+}
+
+.prop-grass {
+    left: 24%;
+    top: 16%;
+    z-index: 6;
+}
+
+.grass-pot-wrap {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: center;
+    align-items: center;
+}
+
+.grass-img {
+    width: 58px;
+    height: 64px;
+    margin-bottom: -8px;
+}
+
+.terracotta-pot {
+    width: 56px;
+    height: 30px;
+    background: #c96a44;
+    border: 3px solid #8c4327;
+    border-radius: 4px 4px 14px 14px;
+    box-shadow: inset 0 4px 0 #df815b;
+}
+
+.prop-water {
+    right: 26.5%;
+    top: 19%;
+    z-index: 6;
+}
+
+.prop-water .prop-img,
+.prop-food .prop-img {
+    width: 92px;
+    height: 92px;
+    margin-bottom: -11px;
+    -webkit-transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease;
+}
+
+.prop-food {
+    right: 15.5%;
+    top: 21%;
+    z-index: 6;
+}
+
+.bowl-empty .prop-img {
+    opacity: 0.45;
+}
+
+.prop-litter {
+    right: 3.5%;
+    top: 16%;
+    z-index: 6;
+}
+
+.litter-box-visual {
+    width: 96px;
+    height: 62px;
+    background: #7c9eb2;
+    border: 3px solid #496778;
+    border-radius: 12px 12px 16px 16px;
+    padding: 6px;
+    position: relative;
+    box-shadow: 0 4px 0 rgba(45, 32, 20, 0.2);
+}
+
+.litter-sand {
+    width: 100%;
+    height: 100%;
+    background: #e6d5b8;
+    border-radius: 7px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.sand-clump {
+    font-size: 16px;
+    margin: 0 2px;
+}
+
+/* Physics Yarn Ball */
+.yarn-ball {
+    position: absolute;
+    left: 62%;
+    top: 66%;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 50%;
+    background: #e86f68;
+    border: 3px solid #9e3933;
+    box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.16), 0 4px 6px rgba(0, 0, 0, 0.22);
+    z-index: 11;
+    cursor: pointer;
+}
+
+.yarn-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border-top: 2px dashed rgba(255, 230, 225, 0.7);
+    border-bottom: 2px dashed rgba(255, 230, 225, 0.7);
+}
+
+/* ==========================================================================
+   Jinzhu Main Actor & Speech Bubble
+   ========================================================================== */
+.jinzhu-actor {
+    position: absolute;
+    left: 48%;
+    top: 56%;
+    width: 156px;
+    height: 156px;
+    margin-left: -78px;
+    margin-top: -124px;
+    z-index: 15;
+    cursor: pointer;
+}
+
+.jinzhu-shadow {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 8px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(58, 38, 18, 0.24);
+    pointer-events: none;
+}
+
+.jinzhu-flip {
+    width: 100%;
+    height: 100%;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.jinzhu-flip.face-left {
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+
+.jinzhu-sprite {
+    width: 148px;
+    height: 148px;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+/* Petting Stroke Meter */
+.pet-stroke-meter {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: -8px;
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #d97a7a;
+    overflow: hidden;
+    z-index: 18;
+}
+
+.pet-stroke-fill {
+    height: 100%;
+    width: 0%;
+    background: #ef6f82;
+    -webkit-transition: width 0.12s linear;
+    transition: width 0.12s linear;
+}
+
+/* Jinzhu Speech Bubble */
+.jinzhu-speech {
+    position: absolute;
+    left: 50%;
+    bottom: 144px;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    min-width: 170px;
+    max-width: 270px;
+    padding: 9px 13px;
+    border-radius: 16px;
+    background: #fffdf8;
+    color: #3d2b1c;
+    border: 2px solid #c59b6d;
+    box-shadow: 0 5px 14px rgba(58, 42, 29, 0.18);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.42;
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+    -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.jinzhu-speech.bubble-hidden {
+    opacity: 0;
+    -webkit-transform: translateX(-50%) translateY(6px);
+    transform: translateX(-50%) translateY(6px);
+}
+
+.jinzhu-speech:after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    margin-left: -7px;
+    width: 12px;
+    height: 12px;
+    background: #fffdf8;
+    border-right: 2px solid #c59b6d;
+    border-bottom: 2px solid #c59b6d;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+.jinzhu-speech.edge-left {
+    left: 16px;
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+}
+
+.jinzhu-speech.edge-left.bubble-hidden {
+    -webkit-transform: translateX(0) translateY(6px);
+    transform: translateX(0) translateY(6px);
+}
+
+.jinzhu-speech.edge-left:after {
+    left: 48px;
+}
+
+.jinzhu-speech.edge-right {
+    left: auto;
+    right: 16px;
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+}
+
+.jinzhu-speech.edge-right.bubble-hidden {
+    -webkit-transform: translateX(0) translateY(6px);
+    transform: translateX(0) translateY(6px);
+}
+
+.jinzhu-speech.edge-right:after {
+    left: auto;
+    right: 48px;
+}
+
+/* Floating Particles (Hearts, Fish, Zzz) */
+.fx-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 22;
+}
+
+.fx-particle {
+    position: absolute;
+    font-size: 20px;
+    font-weight: 800;
+    -webkit-animation: floatUpFade 1.1s ease-out forwards;
+    animation: floatUpFade 1.1s ease-out forwards;
+}
+
+@-webkit-keyframes floatUpFade {
+    0% { opacity: 1; -webkit-transform: translateY(0) scale(0.85); }
+    100% { opacity: 0; -webkit-transform: translateY(-48px) scale(1.2); }
+}
+@keyframes floatUpFade {
+    0% { opacity: 1; transform: translateY(0) scale(0.85); }
+    100% { opacity: 0; transform: translateY(-48px) scale(1.2); }
+}
+
+/* Night Lamp Companion Dimmer */
+.night-lamp-veil {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(10, 13, 24, 0.62);
+    z-index: 25;
+    pointer-events: none;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding-bottom: 12px;
+}
+
+.sleep-hint {
+    background: rgba(22, 26, 42, 0.85);
+    color: #d7c7a9;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   Bottom Care & Direct Communication Dock
+   ========================================================================== */
+.bottom-dock {
+    position: relative;
+    z-index: 30;
+    background: #fdf6ea;
+    border-top: 3px solid #d7bfa1;
+    padding: 8px 14px 10px 14px;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.theme-night .bottom-dock {
+    background: #25293a;
+    border-top-color: #3c425c;
+}
+
+.care-bar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.care-btn {
+    -webkit-flex: 1 1 0%;
+    flex: 1 1 0%;
+    height: 44px;
+    margin: 0 4px;
+    border-radius: 12px;
+    border: 2px solid #d4b996;
+    background: #fffaf0;
+    color: #4a3522;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #d4b996;
+    white-space: nowrap;
+}
+
+.care-btn:first-child { margin-left: 0; }
+.care-btn:last-child { margin-right: 0; }
+
+.care-btn:active {
+    -webkit-transform: translateY(2px);
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d4b996;
+}
+
+.care-ico {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.care-txt small {
+    font-size: 10px;
+    opacity: 0.78;
+}
+
+.care-btn-log {
+    background: #f5ead8;
+}
+
+.theme-night .care-btn {
+    background: #32384f;
+    border-color: #4b5373;
+    color: #f0e8da;
+    box-shadow: 0 3px 0 #1b1f2e;
+}
+
+/* Direct Talk & Quick Chips Row */
+.talk-bar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+}
+
+.quick-chips {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    overflow-x: auto;
+    margin-right: 10px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.chip-btn {
+    height: 34px;
+    padding: 0 11px;
+    margin-right: 6px;
+    border-radius: 17px;
+    border: 1px solid #d4b996;
+    background: #f6ead7;
+    color: #5a3f26;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.chip-btn:active {
+    background: #ead4b5;
+}
+
+.theme-night .chip-btn {
+    background: #353c54;
+    border-color: #4f587a;
+    color: #eadcc7;
+}
+
+.chat-form {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 250px;
+}
+
+.chat-input {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 2px solid #cfaeff;
+    border-color: #c9ae8c;
+    background: #ffffff;
+    color: #3a2a1d;
+    font-size: 14px;
+    outline: none;
+    margin-right: 7px;
+}
+
+.chat-input:focus {
+    border-color: #a67442;
+}
+
+.theme-night .chat-input {
+    background: #1d2130;
+    border-color: #4b5373;
+    color: #f3eadb;
+}
+
+.chat-send-btn {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: none;
+    background: #b87b43;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #8a582b;
+    white-space: nowrap;
+}
+
+.chat-send-btn:active {
+    -webkit-transform: translateY(2px);
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Modals (Chat History, Pomodoro, Settings, Offline Catch-up)
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(28, 20, 12, 0.56);
+    z-index: 60;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88%;
+    background: #fffaf0;
+    color: #3a2a1d;
+    border: 3px solid #c59b6d;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-settings-card,
+.modal-history-card {
+    max-width: 600px;
+}
+
+.modal-header {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #f5e6cf;
+    border-bottom: 2px solid #dfc6a5;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #c9ae8c;
+    background: #fffaf0;
+    color: #5a3f26;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 14px 18px;
+}
+
+.scrollable-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-desc {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5f4731;
+}
+
+.settings-section {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #dfc6a5;
+}
+
+.settings-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.settings-section h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #6b4928;
+}
+
+.form-row {
+    margin-bottom: 10px;
+}
+
+.form-row label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.checkbox-label {
+    display: -webkit-flex !important;
+    display: flex !important;
+    -webkit-align-items: center;
+    align-items: center;
+    font-size: 13px !important;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    margin-right: 8px;
+}
+
+.text-field {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 2px solid #d4b996;
+    background: #ffffff;
+    color: #3a2a1d;
+    font-size: 13px;
+}
+
+.provider-chips {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.provider-chips .chip-btn {
+    margin-bottom: 6px;
+}
+
+.tips-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #5a422c;
+}
+
+.modal-footer {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+    padding: 10px 16px;
+    background: #f8eedf;
+    border-top: 2px solid #dfc6a5;
+}
+
+.footer-tip {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    font-size: 11px;
+    color: #6e5339;
+    margin-right: 8px;
+}
+
+.primary-btn,
+.secondary-btn {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.primary-btn {
+    border: none;
+    background: #b87b43;
+    color: #ffffff;
+    box-shadow: 0 2px 0 #8a582b;
+}
+
+.secondary-btn {
+    border: 2px solid #c9ae8c;
+    background: #fffaf0;
+    color: #5a3f26;
+}
+
+/* Chat History Log */
+.chat-log-list {
+    height: 290px;
+    overflow-y: auto;
+    padding: 12px 16px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.log-item {
+    margin-bottom: 10px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.log-item.log-user {
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+}
+
+.log-item.log-cat {
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+}
+
+.log-bubble {
+    max-width: 82%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.log-user .log-bubble {
+    background: #e9d4b5;
+    color: #3a2a1d;
+    border-bottom-right-radius: 4px;
+}
+
+.log-cat .log-bubble {
+    background: #ffffff;
+    border: 1px solid #dcc3a1;
+    color: #3a2a1d;
+    border-bottom-left-radius: 4px;
+}
+
+.log-meta {
+    font-size: 10px;
+    color: #8a6f54;
+    margin-top: 2px;
+}
+
+/* Pomodoro Presets */
+.pomo-presets {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+.preset-btn {
+    -webkit-flex: 1 1 0%;
+    flex: 1 1 0%;
+    margin: 0 4px;
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 2px solid #d4b996;
+    background: #fffdf8;
+    color: #4a3522;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.preset-btn.active {
+    background: #ffe5d4;
+    border-color: #d96b43;
+    color: #963513;
+}
+
+.pomo-live-box {
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f5e6cf;
+    margin-bottom: 10px;
+}
+
+.pomo-big-timer {
+    font-size: 36px;
+    font-weight: 800;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.pomo-live-sub {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.pomo-summary {
+    font-size: 12px;
+    text-align: right;
+    color: #6b4e33;
+}
+
+.offline-report-text {
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 4px 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints: iPad mini 1 Portrait (768x1024) & Small Screens
+   ========================================================================== */
+@media screen and (max-width: 920px) {
+    .top-hud {
+        -webkit-flex-wrap: wrap;
+        flex-wrap: wrap;
+        padding: 6px 10px;
+    }
+
+    .hud-brand {
+        -webkit-order: 1;
+        order: 1;
+    }
+
+    .hud-tools {
+        -webkit-order: 2;
+        order: 2;
+    }
+
+    .hud-stats {
+        -webkit-order: 3;
+        order: 3;
+        width: 100%;
+        margin-top: 6px;
+        -webkit-justify-content: space-between;
+        justify-content: space-between;
+    }
+
+    .stat-chip {
+        -webkit-flex: 1 1 0%;
+        flex: 1 1 0%;
+        width: auto;
+        margin: 0 3px;
+    }
+
+    .talk-bar {
+        -webkit-flex-direction: column;
+        flex-direction: column;
+        -webkit-align-items: stretch;
+        align-items: stretch;
+    }
+
+    .quick-chips {
+        margin-right: 0;
+        margin-bottom: 6px;
+    }
+
+    .prop-basket .prop-img {
+        width: 142px;
+    }
+
+    .prop-water .prop-img,
+    .prop-food .prop-img {
+        width: 68px;
+        height: 68px;
+    }
+
+    .wall-frame {
+        right: 4%;
+        width: 104px;
+    }
+
+    .wall-plaque {
+        left: 4%;
+        min-width: 106px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .wall-frame {
+        display: none;
+    }
+
+    .room-window {
+        width: 196px;
+        margin-left: -98px;
+    }
+
+    .care-bar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .care-btn {
+        -webkit-flex: 0 0 auto;
+        flex: 0 0 auto;
+        padding: 0 10px;
+    }
+
+    .tool-btn span {
+        display: none;
+    }
+}
