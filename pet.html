@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="金主小窝 — 专为旧 iPad 打造的像素风电子宠物养成、陪工番茄钟与傲娇白猫互动空间">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="金主小窝">
+<link rel="apple-touch-icon" href="assets/jinzhu.png">
+<link rel="icon" href="assets/jinzhu.png">
+<title>金主小窝 · Jinzhu Habitat</title>
+<link rel="stylesheet" href="styles/pet.css?v=jinzhu-pet-1">
+</head>
+<body class="theme-day">
+
+<div id="habitat-app" class="habitat-app">
+    <h1 class="sr-only">金主小窝电子宠物养成空间</h1>
+
+    <!-- Top Status HUD -->
+    <header id="top-hud" class="top-hud">
+        <div class="hud-brand" id="hud-profile-btn" role="button" tabindex="0" aria-label="查看金主档案">
+            <div class="avatar-ring">
+                <img src="assets/jinzhu.png" alt="金主头像" class="avatar-img">
+            </div>
+            <div class="brand-meta">
+                <div class="brand-line">
+                    <span class="pet-name">金主</span>
+                    <span class="bond-badge" id="bond-level-text">Lv.1 见习铲屎官</span>
+                </div>
+                <div class="currency-line">
+                    <span class="fish-pill" id="fish-pill" title="小鱼干储蓄（照顾金主或完成番茄钟可获得）">🐟 小鱼干 <b id="fish-count">5</b></span>
+                    <span class="ai-mode-tag" id="brain-mode-badge">本喵灵魂</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-stats" aria-label="金主状态指标">
+            <div class="stat-chip" id="chip-fullness">
+                <span class="stat-label">🍖 饱腹</span>
+                <div class="stat-track"><div class="stat-fill fill-food" id="bar-fullness"></div></div>
+                <span class="stat-val" id="val-fullness">80</span>
+            </div>
+            <div class="stat-chip" id="chip-hydration">
+                <span class="stat-label">💧 水分</span>
+                <div class="stat-track"><div class="stat-fill fill-water" id="bar-hydration"></div></div>
+                <span class="stat-val" id="val-hydration">82</span>
+            </div>
+            <div class="stat-chip" id="chip-clean">
+                <span class="stat-label">✨ 清洁</span>
+                <div class="stat-track"><div class="stat-fill fill-clean" id="bar-clean"></div></div>
+                <span class="stat-val" id="val-clean">90</span>
+            </div>
+            <div class="stat-chip" id="chip-mood">
+                <span class="stat-label">💛 心情</span>
+                <div class="stat-track"><div class="stat-fill fill-mood" id="bar-mood"></div></div>
+                <span class="stat-val" id="val-mood">78</span>
+            </div>
+            <div class="stat-chip" id="chip-energy">
+                <span class="stat-label">⚡ 精力</span>
+                <div class="stat-track"><div class="stat-fill fill-energy" id="bar-energy"></div></div>
+                <span class="stat-val" id="val-energy">85</span>
+            </div>
+        </div>
+
+        <div class="hud-tools">
+            <button type="button" class="tool-btn" id="btn-pomo" title="金主监工番茄钟">🍅 <span>监工</span></button>
+            <button type="button" class="tool-btn" id="btn-lamp" title="开关夜灯">💡 <span>关灯</span></button>
+            <button type="button" class="tool-btn" id="btn-sound" title="开关声音">🔊</button>
+            <button type="button" class="tool-btn" id="btn-settings" title="AI大脑与设置">⚙️</button>
+        </div>
+    </header>
+
+    <!-- Full-Screen Cozy Pixel Room Stage -->
+    <main id="room-stage" class="room-stage">
+        <!-- Upper Wall -->
+        <div class="room-wall" id="room-wall">
+            <!-- Hanging Wooden Wall Clock & Focus Plaque -->
+            <div class="wall-plaque" id="wall-plaque">
+                <div class="wall-clock-time" id="wall-clock-time">12:00</div>
+                <div class="wall-clock-date" id="wall-clock-date">星期三</div>
+                <div class="wall-pomo-strip hidden" id="wall-pomo-strip">
+                    <span class="pomo-dot"></span>
+                    <span id="wall-pomo-label">监工中 25:00</span>
+                </div>
+            </div>
+
+            <!-- Live Guangzhou Weather Window -->
+            <div class="room-window" id="room-window" role="button" tabindex="0" aria-label="窗外广州实时天气">
+                <div class="window-sky" id="window-sky">
+                    <div class="celestial-body" id="celestial-body"></div>
+                    <div class="star-group" id="star-group">
+                        <span class="star s1"></span>
+                        <span class="star s2"></span>
+                        <span class="star s3"></span>
+                        <span class="star s4"></span>
+                        <span class="star s5"></span>
+                    </div>
+                    <div class="cloud c1"></div>
+                    <div class="cloud c2"></div>
+                    <div class="rain-layer" id="rain-layer">
+                        <span class="raindrop r1"></span>
+                        <span class="raindrop r2"></span>
+                        <span class="raindrop r3"></span>
+                        <span class="raindrop r4"></span>
+                        <span class="raindrop r5"></span>
+                        <span class="raindrop r6"></span>
+                    </div>
+                    <div class="distant-hills"></div>
+                </div>
+                <div class="window-mullion-v"></div>
+                <div class="window-mullion-h"></div>
+                <div class="window-sill"></div>
+                <div class="window-weather-tag" id="window-weather-tag">☀️ 广州 --°C</div>
+            </div>
+
+            <!-- Framed Cat Portrait Art on Right Wall -->
+            <div class="wall-frame" id="wall-frame" role="button" tabindex="0" title="金主座右铭">
+                <div class="wall-frame-inner">
+                    <span class="frame-quote">「我唔系宠物<br>我系金主」</span>
+                </div>
+            </div>
+
+            <div class="wainscot-trim"></div>
+        </div>
+
+        <!-- Wooden Floor & Rug -->
+        <div class="room-floor" id="room-floor">
+            <div class="sun-patch" id="sun-patch"></div>
+            <div class="floor-rug"></div>
+
+            <!-- Prop 1: Double-decker Woven Rattan Cat Basket -->
+            <div class="room-prop prop-basket" id="prop-basket" role="button" tabindex="0" aria-label="藤编猫窝：点击唤金主休息">
+                <img src="assets/jinzhu-home/home-basket.png" alt="双层藤编猫窝" class="prop-img">
+                <span class="prop-tag" id="tag-basket">猫窝</span>
+            </div>
+
+            <!-- Prop 2: Cat Grass Planter -->
+            <div class="room-prop prop-grass" id="prop-grass" role="button" tabindex="0" aria-label="猫草盆栽">
+                <div class="grass-pot-wrap">
+                    <img src="assets/jinzhu/animations/lifestyle-preview/cat-grass/grass/cat-grass-02.png" alt="新鲜猫草" class="prop-img grass-img" id="grass-img">
+                    <div class="terracotta-pot"></div>
+                </div>
+                <span class="prop-tag" id="tag-grass">猫草: 生长中</span>
+            </div>
+
+            <!-- Prop 3: Water Bowl -->
+            <div class="room-prop prop-water" id="prop-water" role="button" tabindex="0" aria-label="水碗：点击加水">
+                <img src="assets/jinzhu-home/water-bowl.png" alt="金主水碗" class="prop-img" id="water-bowl-img">
+                <span class="prop-tag" id="tag-water">清水 100%</span>
+            </div>
+
+            <!-- Prop 4: Food Bowl -->
+            <div class="room-prop prop-food" id="prop-food" role="button" tabindex="0" aria-label="猫粮碗：点击添粮">
+                <img src="assets/jinzhu-home/food-bowl.png" alt="金主食盆" class="prop-img" id="food-bowl-img">
+                <span class="prop-tag" id="tag-food">猫粮 100%</span>
+            </div>
+
+            <!-- Prop 5: Cozy Litter Box -->
+            <div class="room-prop prop-litter" id="prop-litter" role="button" tabindex="0" aria-label="猫砂盆：点击铲屎清洁">
+                <div class="litter-box-visual" id="litter-box-visual">
+                    <div class="litter-rim"></div>
+                    <div class="litter-sand">
+                        <span class="sand-clump hidden" id="clump-1">💩</span>
+                        <span class="sand-clump hidden" id="clump-2">💩</span>
+                    </div>
+                </div>
+                <span class="prop-tag" id="tag-litter">猫砂: 干净</span>
+            </div>
+
+            <!-- Interactive Physics Yarn Ball -->
+            <div class="yarn-ball" id="yarn-ball" role="button" tabindex="0" aria-label="毛线球玩具">
+                <div class="yarn-core"></div>
+            </div>
+
+            <!-- Jinzhu Main Character Actor -->
+            <div class="jinzhu-actor" id="jinzhu-actor">
+                <div class="jinzhu-speech" id="jinzhu-speech" role="status" aria-live="polite">
+                    <div class="speech-text" id="jinzhu-speech-text">我唔系宠物，我系金主。</div>
+                </div>
+                <div class="pet-stroke-meter hidden" id="pet-stroke-meter">
+                    <div class="pet-stroke-fill" id="pet-stroke-fill"></div>
+                </div>
+                <div class="jinzhu-shadow"></div>
+                <div class="jinzhu-flip" id="jinzhu-flip">
+                    <img id="jinzhu-sprite" class="jinzhu-sprite" src="assets/jinzhu/idle-1.png" alt="白猫金主">
+                </div>
+            </div>
+
+            <!-- Floating Particles Layer (Hearts, Notes, Zzz, Sparkles) -->
+            <div class="fx-layer" id="fx-layer"></div>
+        </div>
+
+        <!-- Night Lamp Dim Overlay -->
+        <div class="night-lamp-veil hidden" id="night-lamp-veil">
+            <div class="sleep-hint">🌙 夜灯伴睡模式（轻触「开灯」恢复）</div>
+        </div>
+    </main>
+
+    <!-- Bottom Care & Direct Chat Dock -->
+    <footer id="bottom-dock" class="bottom-dock">
+        <!-- Care Action Buttons -->
+        <div class="care-bar">
+            <button type="button" class="care-btn" id="act-feed">
+                <span class="care-ico">🍖</span><span class="care-txt">添粮</span>
+            </button>
+            <button type="button" class="care-btn" id="act-water">
+                <span class="care-ico">💧</span><span class="care-txt">加水</span>
+            </button>
+            <button type="button" class="care-btn" id="act-treat">
+                <span class="care-ico">🐟</span><span class="care-txt">开罐头 <small>-1🐟</small></span>
+            </button>
+            <button type="button" class="care-btn" id="act-grass">
+                <span class="care-ico">🌱</span><span class="care-txt">喂猫草</span>
+            </button>
+            <button type="button" class="care-btn" id="act-clean">
+                <span class="care-ico">🧹</span><span class="care-txt">铲屎梳毛</span>
+            </button>
+            <button type="button" class="care-btn" id="act-ball">
+                <span class="care-ico">🧶</span><span class="care-txt">抛毛线球</span>
+            </button>
+            <button type="button" class="care-btn care-btn-log" id="act-history">
+                <span class="care-ico">📖</span><span class="care-txt">对话录</span>
+            </button>
+        </div>
+
+        <!-- Quick Talk & Free Input Chat Bar -->
+        <div class="talk-bar">
+            <div class="quick-chips" id="quick-chips">
+                <button type="button" class="chip-btn" data-say="早安呀金主！">早安金主</button>
+                <button type="button" class="chip-btn" data-say="今日搬砖好累啊…">今日好累</button>
+                <button type="button" class="chip-btn" data-say="金主你饿唔饿呀？">饿唔饿？</button>
+                <button type="button" class="chip-btn" data-say="过嚟俾我摸摸肚皮！">摸摸肚皮</button>
+                <button type="button" class="chip-btn" data-say="你而家心情点呀？">你在想咩</button>
+                <button type="button" class="chip-btn" data-say="晚安啦金主，早啲瞓">晚安</button>
+            </div>
+            <form class="chat-form" id="chat-form" action="javascript:void(0);">
+                <input type="text" id="chat-input" class="chat-input" maxlength="120" autocomplete="off" placeholder="同金主讲两句…（点金主身体滑动可直接顺毛撸猫）">
+                <button type="submit" id="chat-send-btn" class="chat-send-btn">同佢讲</button>
+            </form>
+        </div>
+    </footer>
+</div>
+
+<!-- Modal 1: Conversation History Drawer -->
+<div class="modal-backdrop hidden" id="modal-history">
+    <div class="modal-card modal-history-card">
+        <div class="modal-header">
+            <h2>💬 我与金主的对话录</h2>
+            <button type="button" class="modal-close" data-close="modal-history">✕</button>
+        </div>
+        <div class="chat-log-list" id="chat-log-list"></div>
+        <div class="modal-footer">
+            <span class="footer-tip" id="history-brain-tip">当前使用：内置粤语本喵灵魂（可在右上角 ⚙️ 接入真 AI 大模型）</span>
+            <button type="button" class="secondary-btn" id="btn-clear-chat">清空记录</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 2: Jinzhu Pomodoro Focus Supervisor -->
+<div class="modal-backdrop hidden" id="modal-pomo">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2>🍅 金主工位监工（番茄钟）</h2>
+            <button type="button" class="modal-close" data-close="modal-pomo">✕</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-desc">金主会端坐在房间盯住你专心做事！完成一次监工可赚取 <b>🐟 小鱼干</b> 用来给金主开罐头。</p>
+            <div class="form-row">
+                <label for="pomo-task-input">今轮专注目标（选填）：</label>
+                <input type="text" id="pomo-task-input" class="text-field" maxlength="32" placeholder="例如：写代码 / 看书 / 整理资料">
+            </div>
+            <div class="pomo-presets">
+                <button type="button" class="preset-btn active" data-mins="25" data-reward="3">25 分钟标准专注<br><small>奖励 +3 🐟</small></button>
+                <button type="button" class="preset-btn" data-mins="15" data-reward="2">15 分钟轻快冲刺<br><small>奖励 +2 🐟</small></button>
+                <button type="button" class="preset-btn" data-mins="5" data-reward="1">5 分钟小憩回血<br><small>奖励 +1 🐟</small></button>
+            </div>
+            <div class="pomo-live-box hidden" id="pomo-live-box">
+                <div class="pomo-big-timer" id="pomo-big-timer">25:00</div>
+                <div class="pomo-live-sub" id="pomo-live-sub">金主正在目不转睛盯住你…</div>
+            </div>
+            <div class="pomo-summary">今日已完成监工：<b id="pomo-today-count">0</b> 次</div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="secondary-btn hidden" id="btn-pomo-stop">放弃本轮</button>
+            <button type="button" class="primary-btn" id="btn-pomo-start">开始请金主监工</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 3: AI Brain & iPad Settings -->
+<div class="modal-backdrop hidden" id="modal-settings">
+    <div class="modal-card modal-settings-card">
+        <div class="modal-header">
+            <h2>⚙️ 金主灵魂与旧 iPad 设置</h2>
+            <button type="button" class="modal-close" data-close="modal-settings">✕</button>
+        </div>
+        <div class="modal-body scrollable-body">
+            <div class="settings-section">
+                <h3>1. 铲屎官档案</h3>
+                <div class="form-row">
+                    <label for="set-owner-name">金主平时点称呼你：</label>
+                    <input type="text" id="set-owner-name" class="text-field" maxlength="16" placeholder="铲屎官">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>2. 金主交流大脑（双模驱动）</h3>
+                <p class="modal-desc">默认自带<b>离线粤语/普通话傲娇灵魂</b>，无需配置即可随时聊天。如果你想让金主拥有<b>真 AI 大模型自由对话能力</b>，可在下方填入兼容 OpenAI 格式的 API Key（<b>仅保存在这台 iPad 本机浏览器，绝不上传 GitHub</b>）：</p>
+                <div class="provider-chips" id="provider-chips">
+                    <button type="button" class="chip-btn" data-url="https://api.deepseek.com/v1/chat/completions" data-model="deepseek-chat">DeepSeek</button>
+                    <button type="button" class="chip-btn" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" data-model="qwen-plus">通义千问</button>
+                    <button type="button" class="chip-btn" data-url="https://api.siliconflow.cn/v1/chat/completions" data-model="Qwen/Qwen2.5-7B-Instruct">SiliconFlow</button>
+                    <button type="button" class="chip-btn" data-url="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" data-model="gemini-2.5-flash">Gemini</button>
+                    <button type="button" class="chip-btn" data-url="https://api.openai.com/v1/chat/completions" data-model="gpt-4o-mini">OpenAI</button>
+                </div>
+                <div class="form-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="set-ai-enabled"> 启用真 AI 大模型自由对话（断网或失败自动无缝回退内置灵魂）
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label for="set-ai-url">接口地址 (Chat Completions URL)：</label>
+                    <input type="text" id="set-ai-url" class="text-field" placeholder="https://api.deepseek.com/v1/chat/completions">
+                </div>
+                <div class="form-row">
+                    <label for="set-ai-model">模型名称 (Model)：</label>
+                    <input type="text" id="set-ai-model" class="text-field" placeholder="deepseek-chat">
+                </div>
+                <div class="form-row">
+                    <label for="set-ai-key">API Key（仅存本机 localStorage）：</label>
+                    <input type="password" id="set-ai-key" class="text-field" placeholder="sk-...">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>3. iPad mini 1 全屏常驻小贴士</h3>
+                <ul class="tips-list">
+                    <li><b>全屏无地址栏</b>：在 Safari 点顶部分享图标 → <b>添加到主屏幕</b>，从桌面「金主小窝」图标启动即可全屏。</li>
+                    <li><b>体感互动</b>：支持直接用手指在金主身上<b>来回滑动顺毛</b>，也支持<b>摇晃或倾斜 iPad</b> 逗金主翻滚玩球。</li>
+                    <li><b>HTTPS 证书提示</b>：若 iOS 9 访问部分云端 AI 接口报证书错误，可在 Safari 搜索安装 Let's Encrypt 的 <code>ISRG Root X1</code> 描述文件。</li>
+                </ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="btn-test-ai">测试 AI 连接</button>
+            <button type="button" class="primary-btn" id="btn-save-settings">保存设置</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 4: Offline Catch-Up Report -->
+<div class="modal-backdrop hidden" id="modal-offline">
+    <div class="modal-card modal-offline-card">
+        <div class="modal-header">
+            <h2>🐾 金主留守汇报</h2>
+            <button type="button" class="modal-close" data-close="modal-offline">✕</button>
+        </div>
+        <div class="modal-body">
+            <p id="offline-report-text" class="offline-report-text"></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="primary-btn" data-close="modal-offline">摸摸金主报到</button>
+        </div>
+    </div>
+</div>
+
+<script src="scripts/pet-audio.js?v=jinzhu-pet-1"></script>
+<script src="scripts/pet-brain.js?v=jinzhu-pet-1"></script>
+<script src="scripts/pet-app.js?v=jinzhu-pet-1"></script>
+</body>
+</html>
