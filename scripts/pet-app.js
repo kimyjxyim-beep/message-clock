@@ -1629,13 +1629,46 @@
         }
 
         window.addEventListener("pagehide", saveState, false);
+        window.addEventListener("resize", layoutStage, false);
+        window.addEventListener("orientationchange", function () {
+            layoutStage();
+            setTimeout(layoutStage, 250);
+            setTimeout(layoutStage, 600);
+        }, false);
         document.addEventListener("visibilitychange", function () {
             if (document.hidden) saveState();
             else {
+                layoutStage();
                 updateWallClockAndTheme();
                 renderHUD();
             }
         }, false);
+    }
+
+    function layoutStage() {
+        var topHud = byId("top-hud");
+        var bottomDock = byId("bottom-dock");
+        var stage = byId("room-stage");
+        var wall = byId("room-wall");
+        var floor = byId("room-floor");
+        if (!stage || !wall || !floor) return;
+
+        var vh = window.innerHeight || (document.documentElement ? document.documentElement.clientHeight : 768) || 768;
+        var topH = topHud ? topHud.offsetHeight : 70;
+        var botH = bottomDock ? bottomDock.offsetHeight : 112;
+        var stageH = vh - topH - botH;
+        if (stageH < 220) stageH = 220;
+
+        stage.style.top = topH + "px";
+        stage.style.bottom = botH + "px";
+        stage.style.height = stageH + "px";
+
+        var wallH = Math.round(stageH * 0.46);
+        var floorH = stageH - wallH;
+        wall.style.top = "0px";
+        wall.style.height = wallH + "px";
+        floor.style.top = wallH + "px";
+        floor.style.height = floorH + "px";
     }
 
     function init() {
@@ -1647,6 +1680,9 @@
         bindDeviceMotion();
         updateWallClockAndTheme();
         renderHUD();
+        layoutStage();
+        setTimeout(layoutStage, 120);
+        setTimeout(layoutStage, 450);
         settleOfflineProgress();
         fetchGuangzhouWeather();
 
